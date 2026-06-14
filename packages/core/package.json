@@ -1,0 +1,14 @@
+{
+  "name": "@aurabio/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./assessment/*": "./src/assessment/*.ts",
+    "./marketplace/*": "./src/marketplace/*.ts",
+    "./profile/*": "./src/profile/*.ts",
+    "./types": "./src/types.ts",
+    "./data/*": "./src/data/*.ts",
+    "./recommendation-engine/*": "./src/recommendation-engine/*.ts"
+  }
+}

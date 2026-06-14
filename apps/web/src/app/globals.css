@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@source "../**/*.{js,ts,jsx,tsx,mdx}";
+@source "../../../../packages/ui/src/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../../../../packages/core/src/**/*.{js,ts,jsx,tsx,mdx}";
+
+:root {
+  --background: #fcf9f8;
+  --foreground: #1c1b1b;
+  --surface: #fcf9f8;
+  --surface-muted: #f8fafc;
+  --surface-container: #f0edec;
+  --clinical-white: #ffffff;
+  --primary: #002b25;
+  --primary-container: #0d423b;
+  --primary-fixed: #baede2;
+  --secondary: #0052d2;
+  --science-blue: #0056b3;
+  --leaf-green: #28a745;
+  --accent-gold: #ffeb5f;
+  --outline: #707976;
+  --outline-variant: #c0c8c5;
+  --on-surface: #1c1b1b;
+  --on-surface-variant: #404846;
+  --error: #ba1a1a;
+  --ink: #03201b;
+  --shadow-soft: 0 1px 2px rgba(3, 32, 27, 0.04), 0 8px 24px rgba(3, 32, 27, 0.06);
+  --shadow-lift: 0 2px 4px rgba(3, 32, 27, 0.06), 0 16px 40px rgba(3, 32, 27, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-container: var(--surface-container);
+  --color-clinical-white: var(--clinical-white);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-secondary: var(--secondary);
+  --color-science-blue: var(--science-blue);
+  --color-leaf-green: var(--leaf-green);
+  --color-accent-gold: var(--accent-gold);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-error: var(--error);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, sans-serif;
+  /* Los decorativos absolutos del hero/showcase nunca deben crear scroll lateral. */
+  overflow-x: clip;
+}
+
+.home-hero {
+  /* Altura del hero por breakpoint; la consume el grid en lg+ para que la
+     franja amarilla quede pegada justo debajo sin huecos. */
+  --hero-min-h: 720px;
+  min-height: 0;
+  background: var(--clinical-white);
+}
+
+/* Contenedor propio del hero: más ancho que .container-grid para que la
+   escena visual respire, sin tocar el resto de secciones. */
+.hero-container {
+  width: min(calc(100% - 32px), 1500px);
+  margin-inline: auto;
+}
+
+/* H1: escala fluida controlada. Base móvil ~34–44px (más compacto, hasta
+   4 líneas sin dominar); en ≥768px sube a ~52px tablet → ~58–61px laptop →
+   tope 68px en pantallas grandes, en unas 3 líneas. */
+.hero-title {
+  font-size: clamp(2.15rem, 8.8vw, 2.75rem);
+  line-height: 1.04;
+}
+
+/* Imagen decorativa desktop: capa absoluta anclada al borde derecho del
+   viewport (la sección es full-width), ~66vw de ancho para una escena
+   inmersiva, no una tarjeta centrada. */
+.hero-scene-desktop {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  z-index: 1;
+  width: 66vw;
+  /* Fundido en los cuatro bordes para fundirse con el fondo blanco/mint sin
+     borde rectangular visible; más marcado a la izquierda (hacia el texto). */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 26%, #000 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 26%, #000 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Velo blanco desde la izquierda sobre la imagen para garantizar contraste
+   del texto en cualquier ancho. */
+.hero-text-shield {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 2;
+  width: 58%;
+  background: linear-gradient(to right, var(--clinical-white) 0%, rgba(255, 255, 255, 0.92) 34%, transparent 100%);
+}
+
+/* Imagen decorativa de tablet (768–1023px): banda bajo el texto, altura muy
+   acotada para que no domine ni alargue el hero. En móvil va oculta (solo
+   fondo mint) y en lg+ manda la capa absoluta. */
+.hero-scene-mobile {
+  width: 100%;
+  height: clamp(160px, 42vw, 220px);
+  margin-top: 1.5rem;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 86%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 86%, transparent 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.assessment-enter {
+  animation: assessment-enter 280ms ease-out both;
+}
+
+@keyframes assessment-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container-grid {
+  width: min(calc(100% - 32px), 1280px);
+  margin-inline: auto;
+}
+
+/* Oculta la barra de scroll horizontal manteniendo el scroll táctil/rueda. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Franja de confianza: texto en bucle continuo, desvanecido en los bordes
+   para que el texto no aparezca "cortado" al entrar y salir. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Flecha del CTA: desplazamiento leve al hacer hover sobre el grupo. */
+.cta-arrow {
+  transition: transform 200ms ease;
+}
+
+.group:hover .cta-arrow,
+a:hover > .cta-arrow,
+button:hover > .cta-arrow {
+  transform: translateX(3px);
+}
+
+/* Lift sutil para cards de producto. */
+.card-lift {
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assessment-enter {
+    animation: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .card-lift,
+  .cta-arrow {
+    transition: none;
+  }
+
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-grid {
+    width: min(calc(100% - 96px), 1280px);
+  }
+
+  .hero-container {
+    width: min(calc(100% - 64px), 1500px);
+  }
+
+  /* Tablet/laptop/desktop: H1 más contenido, tope 68px. */
+  .hero-title {
+    font-size: clamp(3.25rem, 2vw + 2rem, 4.25rem);
+    line-height: 1.04;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Laptop 16": hero contenido, H1 que respira sin volverse gigante. */
+  .home-hero {
+    --hero-min-h: 640px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-hero {
+    --hero-min-h: 700px;
+  }
+}
+
+@media (min-width: 1536px) {
+  /* Pantallas grandes (32"): más presencia e inmersión de la escena. */
+  .home-hero {
+    --hero-min-h: 760px;
+  }
+
+  .hero-scene-desktop {
+    width: 62vw;
+  }
+}

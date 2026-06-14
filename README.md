@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AuraBio AI
 
-## Getting Started
+Plataforma health-tech de suplementación personalizada orientativa. Un assessment de 15 preguntas alimenta un motor determinista de scoring y seguridad; OpenAI solo redacta la explicación y dispone de fallback local.
 
-First, run the development server:
+AuraBio no diagnostica, no trata enfermedades, no promete curas y no recomienda cambiar medicación. Las recomendaciones no sustituyen a un profesional sanitario.
+
+## Stack y estructura
+
+- Next.js 15 App Router, React 19, TypeScript y Tailwind CSS 4.
+- Supabase Auth y persistencia opcional.
+- OpenAI Responses API para explicaciones.
+- Stripe preparado parcialmente para suscripciones.
+
+```text
+apps/web       Aplicación, páginas y Route Handlers
+packages/ui    Componentes React y sistema visual
+packages/core  Dominio, assessment, scoring y seguridad
+packages/ai    OpenAI, validación y fallback
+packages/db    Clientes, queries y tipos Supabase
+supabase       SQL de referencia y migraciones
+docs           Documentación técnica y de producto
+```
+
+## Desarrollo local
+
+```bash
+npm install
+copy .env.example .env.local
+npm run dev
+```
+
+La app abre en `http://localhost:3000`. Puede funcionar sin integraciones: usa `localStorage`, explicación local y respuestas controladas de Stripe.
+
+Scripts reales:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Las variables se documentan en [docs/04-env-variables.md](docs/04-env-variables.md). `.env.local` debe estar en la raíz del monorepo.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Flujo principal
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`/assessment` → perfil normalizado → reglas de seguridad → scoring → explicación OpenAI/fallback → guardado local/Supabase → `/results`.
 
-## Learn More
+## Estado
 
-To learn more about Next.js, take a look at the following resources:
+Home, assessment, results, marketplace, fichas y motor están implementados. Supabase necesita validación contra un proyecto real. Stripe, carrito, suscripciones y panel admin real siguen incompletos. Véanse [limitaciones](docs/13-known-issues.md) y [roadmap](docs/14-roadmap.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentación
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. [Visión general](docs/01-overview.md)
+2. [Arquitectura](docs/02-architecture.md)
+3. [Puesta en marcha local](docs/03-setup-local.md)
+4. [Variables de entorno](docs/04-env-variables.md)
+5. [Rutas](docs/05-routes.md)
+6. [Flujo del assessment](docs/06-assessment-flow.md)
+7. [Motor de recomendación](docs/07-recommendation-engine.md)
+8. [IA y fallback](docs/08-ai-and-fallback.md)
+9. [Supabase](docs/09-supabase.md)
+10. [Sistema de diseño](docs/10-design-system.md)
+11. [Seguridad médica](docs/11-medical-safety.md)
+12. [Despliegue](docs/12-deployment.md)
+13. [Limitaciones conocidas](docs/13-known-issues.md)
+14. [Roadmap](docs/14-roadmap.md)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Antes de cambiar scoring, reglas médicas, evidencia, prompts o SQL, revisar [docs/11-medical-safety.md](docs/11-medical-safety.md) y solicitar aprobación explícita.

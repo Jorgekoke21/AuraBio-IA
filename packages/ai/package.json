@@ -1,0 +1,18 @@
+{
+  "name": "@aurabio/ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./recommendation-explanation": "./src/recommendation-explanation.ts",
+    "./fallback/*": "./src/fallback/*.ts",
+    "./openai/*": "./src/openai/*.ts",
+    "./prompts/*": "./src/prompts/*.ts",
+    "./validators/*": "./src/validators/*.ts"
+  },
+  "dependencies": {
+    "@aurabio/core": "0.1.0",
+    "openai": "^6.42.0",
+    "zod": "^4.4.3"
+  }
+}

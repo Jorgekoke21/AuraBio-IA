@@ -1,0 +1,32 @@
+{
+  "name": "@aurabio/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.tsx",
+    "./auth/*": "./src/auth/*.tsx",
+    "./dashboard/*": "./src/dashboard/*.tsx",
+    "./home/*": "./src/home/*.tsx",
+    "./utils": "./src/utils.ts",
+    "./assessment/*": "./src/assessment/*.tsx",
+    "./layout/*": "./src/layout/*.tsx",
+    "./legal/*": "./src/legal/*.tsx",
+    "./marketplace/*": "./src/marketplace/*.tsx",
+    "./recommendations/*": "./src/recommendations/*.tsx",
+    "./results/*": "./src/results/*.tsx",
+    "./ui/*": "./src/ui/*.tsx"
+  },
+  "dependencies": {
+    "@aurabio/core": "0.1.0",
+    "@radix-ui/react-slot": "^1.2.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.17.0",
+    "next": "^15.5.19",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-hook-form": "^7.77.0",
+    "tailwind-merge": "^3.6.0"
+  }
+}
